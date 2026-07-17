@@ -10,9 +10,12 @@ import pdfplumber #pyright: ignore [reportMissingImports]
 
 # TODO : import this from config
 FIELDS = {
+    "COTISATION" : None,
+    "CARTE": None,
+    "VIR" : None,
     "POUR:": lambda s: s[5:].strip(),
-    "REF:": lambda s: s,
-    "REMISE:": lambda s: s,
+    "REF:": None,
+    "REMISE:": None,
     "MOTIF:": lambda s: s[6:].strip(),
 }
 
@@ -68,7 +71,10 @@ def extract_operations(pdfpath : Path):
                 text = row[2]
                 for prefix, transform in FIELDS.items():
                     if text.startswith(prefix):
-                        current["details"].append(transform(text))
+                        if transform is not None :
+                            current["details"].append(transform(text))
+                        else:
+                            current["details"].append(text)
                         break
         # ignore errors but print them
         except Exception as E:
