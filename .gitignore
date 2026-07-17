@@ -1,0 +1,3 @@
+# minimum ignore for python
+./.venv
+./build

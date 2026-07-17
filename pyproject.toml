@@ -1,0 +1,17 @@
+[project]
+name = "bankstmt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "docs/README.md"
+licence = "docs/LICENCE.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pdfplumber>=0.11.10",
+]
+
+[project.scripts]
+stm2csv = "bankstmt.csv:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12"]
+build-backend = "uv_build"
