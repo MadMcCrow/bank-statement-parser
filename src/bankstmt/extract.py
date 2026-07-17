@@ -22,7 +22,9 @@ FIELDS = {
 # TODO : import this from config
 PDF_TABLE_DETECT_SETTINGS = {
     "vertical_strategy": "lines_strict",
-    "horizontal_strategy": "text"
+    "horizontal_strategy": "text",
+    "text_x_tolerance": 1,
+    "text_y_tolerance": 5,
 }
 
 def extract_operations(pdfpath : Path):
@@ -46,7 +48,6 @@ def extract_operations(pdfpath : Path):
     for row in rows:
         try :
             row = [c.strip() if c else "" for c in row]
-
             # Empty row == transaction finished
             if not any(row):
                 if current:
@@ -63,7 +64,7 @@ def extract_operations(pdfpath : Path):
                     "date": row[0],
                     "debit": row[3].replace('.', '').replace(',','.'),
                     "credit" : row[4].replace('.', '').replace(',','.'),
-                    "details": []
+                    "details": [row[2]]
                 }
                 continue
             # operation details
